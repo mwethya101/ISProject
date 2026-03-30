@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .topbar { position: sticky; top: 0; z-index: 100; }
+
+    .welcome-block { margin-bottom: 28px; }
+
+    .welcome-block h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="topbar-brand" href="dashboard.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Silent Room</span>
+    </a>
+    <nav>
+      <ul class="topbar-nav">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="availability.html">Availability</a></li>
+        <li><a href="mybookings.html">My Bookings</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="avatar">SM</div>
+      <span style="font-size:13px;color:var(--text-secondary)">Sasha M.</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container page-content">
+
+      <!-- Welcome -->
+      <div class="welcome-block animate-in">
+        <div class="live-pill">
+          <span class="dot dot-green"></span>
+          Live occupancy active
+        </div>
+        <h2>Good morning, Sasha 👋</h2>
+        <p class="page-subtitle">Monday, 3 March 2026 &middot; Institute of Management &amp; Technology</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid-4 mb-24 animate-in animate-in-1">
+        <div class="stat-card">
+          <div class="stat-value">14</div>
+          <div class="stat-label">Available rooms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--danger)">8</div>
+          <div class="stat-label">Occupied rooms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--amber)">3</div>
+          <div class="stat-label">Your bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">236</div>
+          <div class="stat-label">Campus users today</div>
+        </div>
+      </div>
+
+      <!-- Two-col: room map + quick actions -->
+      <div class="grid-2 mb-24 animate-in animate-in-2">
+
+        <div class="card">
+          <p class="section-label">Room status overview</p>
+          <div class="room-map">
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room A1</div>
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room A2</div>
+            <div class="room-pip occ"><span class="dot dot-red"></span>Room A3</div>
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room B1</div>
+            <div class="room-pip occ"><span class="dot dot-red"></span>Room B2</div>
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room B3</div>
+            <div class="room-pip fill"><span class="dot dot-amber"></span>Library L1</div>
+            <div class="room-pip occ"><span class="dot dot-red"></span>Lab C1</div>
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room D1</div>
+            <div class="room-pip avail"><span class="dot dot-green"></span>Room D2</div>
+          </div>
+          <div class="mt-16">
+            <a href="availability.html" class="btn btn-outline btn-sm">View all rooms →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Quick actions</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <a href="availability.html" class="btn btn-primary" style="justify-content:space-between">
+              Check room availability
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="booking.html" class="btn btn-outline" style="justify-content:space-between">
+              Book a room
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="mybookings.html" class="btn btn-ghost" style="justify-content:space-between">
+              View my bookings
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="feedback.html" class="btn btn-ghost" style="justify-content:space-between">
+              Submit feedback
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Today's occupancy chart -->
+      <div class="card animate-in animate-in-3">
+        <div class="flex-between mb-16">
+          <p class="section-label" style="margin:0">Today's occupancy trend</p>
+          <span class="badge badge-teal">Live</span>
+        </div>
+        <div class="chart-container">
+          <div class="chart-col">
+            <div class="chart-bar" style="height:22%"></div>
+            <span class="chart-label">7am</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:38%"></div>
+            <span class="chart-label">8am</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:56%"></div>
+            <span class="chart-label">9am</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:72%"></div>
+            <span class="chart-label">10am</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar peak" style="height:100%"></div>
+            <span class="chart-label active">11am</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:80%"></div>
+            <span class="chart-label">12pm</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:58%"></div>
+            <span class="chart-label">1pm</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:42%"></div>
+            <span class="chart-label">2pm</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:35%"></div>
+            <span class="chart-label">3pm</span>
+          </div>
+          <div class="chart-col">
+            <div class="chart-bar" style="height:24%"></div>
+            <span class="chart-label">4pm</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

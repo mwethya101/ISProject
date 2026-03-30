@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-nav a.active {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .admin-section-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .util-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .util-indicator:last-child { border-bottom: none; }
+    .util-name { font-size: 13px; font-weight: 500; width: 120px; flex-shrink: 0; }
+    .util-count { font-size: 12px; color: var(--text-secondary); width: 50px; text-align: right; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR (amber for admin) -->
+  <header class="topbar">
+    <a class="topbar-brand" href="admin.html">
+      <span class="brand-dot" style="background:var(--amber);box-shadow:0 0 10px var(--amber)"></span>
+      <span class="brand-name">Silent Room</span>
+      <span class="badge badge-admin" style="font-size:10px;padding:2px 8px">Admin</span>
+    </a>
+    <nav>
+      <ul class="topbar-nav admin-nav">
+        <li><a href="admin.html" class="active">Overview</a></li>
+        <li><a href="#">Manage rooms</a></li>
+        <li><a href="#">All bookings</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="avatar avatar-amber">JM</div>
+      <span style="font-size:13px;color:var(--text-secondary)">J. Muroki</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-content">
+
+      <!-- Header -->
+      <div class="page-header animate-in">
+        <div>
+          <h2 class="page-title">Admin Dashboard</h2>
+          <p class="page-subtitle">Institute of Management &amp; Technology &nbsp;&middot;&nbsp; Week 9, 2026</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 10V4l5-3 5 3v6l-5 3-5-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+            Export report
+          </button>
+          <button class="btn btn-primary" style="background:var(--amber);color:#1a0a00">
+            Manage rooms
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4 mb-24 animate-in animate-in-1">
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--text-primary)">22</div>
+          <div class="stat-label">Total rooms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--teal)">14</div>
+          <div class="stat-label">Available now</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--danger)">8</div>
+          <div class="stat-label">Occupied now</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--amber)">76%</div>
+          <div class="stat-label">Today's utilisation</div>
+        </div>
+      </div>
+
+      <!-- Second row stats -->
+      <div class="grid-4 mb-24 animate-in animate-in-1">
+        <div class="stat-card">
+          <div class="stat-value">312</div>
+          <div class="stat-label">Bookings this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--teal)">94%</div>
+          <div class="stat-label">Check-in rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--danger)">18</div>
+          <div class="stat-label">No-shows this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">487</div>
+          <div class="stat-label">Registered users</div>
+        </div>
+      </div>
+
+      <!-- Occupancy table + Quick actions -->
+      <div class="grid-2 mb-24 animate-in animate-in-2">
+
+        <div class="card">
+          <p class="section-label">Room occupancy summary</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Room</th>
+                  <th>Capacity</th>
+                  <th>Now</th>
+                  <th>Util.</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Room A — Blk 1</strong></td>
+                  <td style="color:var(--text-secondary)">60</td>
+                  <td style="color:var(--teal)">37</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="occ-wrap" style="width:60px"><div class="occ-fill occ-fill-amber" style="width:62%"></div></div>
+                      <span style="font-size:11px;color:var(--amber)">62%</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-teal">Available</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Room B — Blk 1</strong></td>
+                  <td style="color:var(--text-secondary)">50</td>
+                  <td style="color:var(--teal)">1</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="occ-wrap" style="width:60px"><div class="occ-fill occ-fill-teal" style="width:2%"></div></div>
+                      <span style="font-size:11px;color:var(--teal)">2%</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-teal">Available</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Library Lab C</strong></td>
+                  <td style="color:var(--text-secondary)">30</td>
+                  <td style="color:var(--danger)">28</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="occ-wrap" style="width:60px"><div class="occ-fill occ-fill-danger" style="width:93%"></div></div>
+                      <span style="font-size:11px;color:var(--danger)">93%</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-red">Full</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Seminar Room D</strong></td>
+                  <td style="color:var(--text-secondary)">20</td>
+                  <td style="color:var(--amber)">14</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="occ-wrap" style="width:60px"><div class="occ-fill occ-fill-amber" style="width:70%"></div></div>
+                      <span style="font-size:11px;color:var(--amber)">70%</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber">Filling</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Room E1 — Blk 2</strong></td>
+                  <td style="color:var(--text-secondary)">40</td>
+                  <td style="color:var(--teal)">5</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="occ-wrap" style="width:60px"><div class="occ-fill occ-fill-teal" style="width:12%"></div></div>
+                      <span style="font-size:11px;color:var(--teal)">12%</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-teal">Available</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Admin actions</p>
+          <div class="action-row">
+            <button class="btn btn-primary" style="background:var(--amber);color:#1a0a00;justify-content:space-between">
+              Manage rooms
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-outline" style="border-color:var(--amber);color:var(--amber);justify-content:space-between">
+              View all bookings
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-ghost" style="justify-content:space-between">
+              Generate weekly report
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-ghost" style="justify-content:space-between">
+              User management
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-ghost" style="justify-content:space-between">
+              Review feedback
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chart + Alerts -->
+      <div class="grid-2 animate-in animate-in-3">
+
+        <div class="card">
+          <p class="section-label">Weekly utilisation by room</p>
+          <div class="chart-container" style="height:110px">
+            <div class="chart-col">
+              <div class="chart-bar" style="height:68%;background:linear-gradient(to top,var(--teal3),var(--teal))"></div>
+              <span class="chart-label">Room A</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar danger-bar" style="height:100%"></div>
+              <span class="chart-label" style="color:var(--danger)">Lab C</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar amber-bar" style="height:70%"></div>
+              <span class="chart-label" style="color:var(--amber)">Room D</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height:12%"></div>
+              <span class="chart-label">Room B</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height:30%"></div>
+              <span class="chart-label">Room E1</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height:55%"></div>
+              <span class="chart-label">Lab F2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">System alerts</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="alert alert-danger">
+              <span class="alert-icon">!</span>
+              <span>Library Lab C at 93% capacity. Consider restricting new bookings or opening overflow room.</span>
+            </div>
+            <div class="alert alert-warning">
+              <span class="alert-icon">⚑</span>
+              <span>Room B underutilised this week (2% avg). Consider sending targeted availability notifications.</span>
+            </div>
+            <div class="alert alert-success">
+              <span class="alert-icon">✓</span>
+              <span>Weekly utilisation report is ready for download.</span>
+            </div>
+            <div class="alert alert-success">
+              <span class="alert-icon">✓</span>
+              <span>18 no-show bookings auto-cancelled today, freeing space for active users.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

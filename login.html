@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* Ambient glow */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(0,201,167,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      animation: fadeSlideIn 0.45s ease forwards;
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    .login-top {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(0,201,167,0.3);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .login-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.03em;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .role-tabs {
+      display: flex;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      margin-bottom: 24px;
+      gap: 3px;
+    }
+
+    .role-tab {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .role-tab.active {
+      background: var(--teal-glow);
+      color: var(--teal);
+      border: 1px solid rgba(0,201,167,0.25);
+    }
+
+    .forgot {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .forgot a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .forgot a:hover { text-decoration: underline; }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .stat-strip {
+      display: flex;
+      gap: 2px;
+      margin-top: 20px;
+    }
+
+    .stat-strip-item {
+      flex: 1;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-strip-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .stat-strip-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-icon">
+          <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="22" height="22" rx="6" stroke="#00C9A7" stroke-width="1.5"/>
+            <path d="M8 13h10M13 8v10" stroke="#00C9A7" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="login-title">The Silent Room</h1>
+        <p class="login-sub">Strathmore University · IMT</p>
+      </div>
+
+      <div class="live-pill" style="margin:0 auto 20px;display:table">
+        <span class="dot dot-green"></span>
+        14 rooms available right now
+      </div>
+
+      <!-- Role Selector -->
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" onclick="setRole(this,'student')">Student</button>
+        <button class="role-tab" onclick="setRole(this,'lecturer')">Lecturer</button>
+        <button class="role-tab" onclick="setRole(this,'admin')">Admin</button>
+      </div>
+
+      <!-- Form -->
+      <div class="form-group">
+        <label for="email">University Email</label>
+        <input id="email" type="email" class="input"
+               placeholder="you@strathmore.edu" autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" class="input"
+               placeholder="••••••••" autocomplete="current-password">
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" onclick="window.location.href='dashboard.html'">
+        Sign in
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <p class="forgot">Forgot your password? <a href="#">Reset here</a></p>
+
+      <!-- Stats strip -->
+      <div class="stat-strip">
+        <div class="stat-strip-item">
+          <div class="stat-strip-val">22</div>
+          <div class="stat-strip-lbl">Total rooms</div>
+        </div>
+        <div class="stat-strip-item">
+          <div class="stat-strip-val" style="color:var(--teal)">14</div>
+          <div class="stat-strip-lbl">Available</div>
+        </div>
+        <div class="stat-strip-item">
+          <div class="stat-strip-val" style="color:var(--danger)">8</div>
+          <div class="stat-strip-lbl">Occupied</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="login-footer">
+      The Silent Room System · Strathmore Institute of Management &amp; Technology<br>
+      &copy; 2026 · Sasha Mwethya &amp; Milkah Georgina
+    </p>
+  </div>
+
+  <script>
+    function setRole(el, role) {
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      if (role === 'admin') {
+        document.getElementById('email').placeholder = 'admin@strathmore.edu';
+      } else if (role === 'lecturer') {
+        document.getElementById('email').placeholder = 'lecturer@strathmore.edu';
+      } else {
+        document.getElementById('email').placeholder = 'you@strathmore.edu';
+      }
+    }
+  </script>
+</body>
+</html>
