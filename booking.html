@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .slot-labels {
+      display: flex;
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .slot-labels span { flex: 1; text-align: center; }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .legend-swatch {
+      width: 12px; height: 12px; border-radius: 3px;
+    }
+    .legend-free     { background: rgba(0,201,167,0.12); border: 1px solid rgba(0,201,167,0.3); }
+    .legend-taken    { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); }
+    .legend-selected { background: var(--teal); }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-line:last-child { border-bottom: none; }
+    .summary-key   { color: var(--text-secondary); }
+    .summary-value { font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="topbar-brand" href="dashboard.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Silent Room</span>
+    </a>
+    <nav>
+      <ul class="topbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="availability.html">Availability</a></li>
+        <li><a href="mybookings.html">My Bookings</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="avatar">SM</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-content">
+
+      <a href="availability.html" class="back-btn animate-in">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to availability
+      </a>
+
+      <div class="page-header animate-in">
+        <div>
+          <h2 class="page-title">Book Room A &mdash; Block 1</h2>
+          <p class="page-subtitle">Floor 2 &nbsp;&middot;&nbsp; Capacity 60 &nbsp;&middot;&nbsp; Silent study</p>
+        </div>
+        <span class="badge badge-teal"><span class="dot dot-green"></span>Available</span>
+      </div>
+
+      <div class="grid-2 animate-in animate-in-1">
+
+        <!-- LEFT: booking form -->
+        <div>
+          <div class="card mb-16">
+            <p class="section-label">Booking details</p>
+
+            <div class="form-group">
+              <label for="book-date">Date</label>
+              <input id="book-date" type="date" class="input" value="2026-03-03">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-start">Start time</label>
+                <select id="book-start" class="select">
+                  <option>08:00</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option selected>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-end">End time</label>
+                <select id="book-end" class="select">
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option selected>14:00</option>
+                  <option>15:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="book-purpose">Purpose of use</label>
+              <select id="book-purpose" class="select">
+                <option>Independent study</option>
+                <option>Online class / lecture</option>
+                <option>Research</option>
+                <option>Group project</option>
+                <option>Exam preparation</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="book-notes">Additional notes (optional)</label>
+              <textarea id="book-notes" class="textarea" rows="2"
+                placeholder="e.g. need projector access, wheelchair access needed…"></textarea>
+            </div>
+
+            <div class="alert alert-success mb-16">
+              <span class="alert-icon">✓</span>
+              <span>This room is available for your selected time. A confirmation will be sent to your Strathmore email.</span>
+            </div>
+
+            <button class="btn btn-primary btn-full btn-lg" onclick="confirmBooking()">
+              Confirm booking
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="availability.html" class="btn btn-ghost btn-full mt-8">Cancel</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: timeline + summary + facilities -->
+        <div>
+          <div class="card mb-16">
+            <p class="section-label">Room availability today</p>
+            <div class="slot-labels">
+              <span>7am</span><span>8am</span><span>9am</span><span>10am</span>
+              <span>11am</span><span>12pm</span><span>1pm</span><span>2pm</span>
+              <span>3pm</span><span>4pm</span>
+            </div>
+            <div class="time-slots">
+              <div class="time-slot free">7</div>
+              <div class="time-slot free">8</div>
+              <div class="time-slot taken">9</div>
+              <div class="time-slot taken">10</div>
+              <div class="time-slot selected">11</div>
+              <div class="time-slot selected">12</div>
+              <div class="time-slot selected">13</div>
+              <div class="time-slot free">14</div>
+              <div class="time-slot free">15</div>
+              <div class="time-slot free">16</div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-swatch legend-free"></div>Free</div>
+              <div class="legend-item"><div class="legend-swatch legend-taken"></div>Booked</div>
+              <div class="legend-item"><div class="legend-swatch legend-selected"></div>Your selection</div>
+            </div>
+          </div>
+
+          <div class="card mb-16">
+            <p class="section-label">Booking summary</p>
+            <div class="summary-line">
+              <span class="summary-key">Room</span>
+              <span class="summary-value">Room A — Block 1</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-key">Date</span>
+              <span class="summary-value">Monday, 3 March 2026</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-key">Time</span>
+              <span class="summary-value">11:00 – 14:00 (3 hours)</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-key">Current occupancy</span>
+              <span class="summary-value" style="color:var(--teal)">24 / 60 people</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-key">Status</span>
+              <span class="summary-value"><span class="badge badge-teal" style="padding:2px 8px">Available</span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="section-label">Room facilities</p>
+            <div class="facility-tags">
+              <span class="facility-tag">Wi-Fi</span>
+              <span class="facility-tag">Air conditioning</span>
+              <span class="facility-tag">Projector</span>
+              <span class="facility-tag">Whiteboards</span>
+              <span class="facility-tag">Power outlets</span>
+              <span class="facility-tag">Silent zone</span>
+              <span class="facility-tag">Natural lighting</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function confirmBooking() {
+      const btn = event.target;
+      btn.textContent = 'Booking confirmed! ✓';
+      btn.style.background = 'var(--teal2)';
+      btn.disabled = true;
+      setTimeout(() => {
+        window.location.href = 'mybookings.html';
+      }, 1200);
+    }
+
+    document.querySelectorAll('.time-slot.free').forEach(slot => {
+      slot.addEventListener('click', function () {
+        this.classList.toggle('selected');
+        this.classList.toggle('free');
+      });
+    });
+  </script>
+
+</body>
+</html>

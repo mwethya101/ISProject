@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12,24,36,0.85);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .success-overlay.show { display: flex; }
+
+    .success-box {
+      background: var(--navy3);
+      border: 1px solid rgba(0,201,167,0.3);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      max-width: 360px;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--teal-glow);
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="topbar-brand" href="dashboard.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Silent Room</span>
+    </a>
+    <nav>
+      <ul class="topbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="availability.html">Availability</a></li>
+        <li><a href="mybookings.html">My Bookings</a></li>
+        <li><a href="feedback.html" class="active">Feedback</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="avatar">SM</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-content">
+
+      <a href="mybookings.html" class="back-btn animate-in">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to bookings
+      </a>
+
+      <div class="page-header animate-in">
+        <div>
+          <h2 class="page-title">Submit Feedback</h2>
+          <p class="page-subtitle">Help us improve the silent room experience at IMT</p>
+        </div>
+      </div>
+
+      <div class="grid-2 animate-in animate-in-1">
+
+        <!-- LEFT: Feedback form -->
+        <div class="card">
+          <p class="section-label">Your experience</p>
+
+          <div class="form-group">
+            <label for="fb-booking">Booking reference</label>
+            <input id="fb-booking" type="text" class="input"
+                   placeholder="e.g. BK-2026-00089" value="BK-2026-00089">
+          </div>
+
+          <div class="form-group">
+            <label>Overall rating</label>
+            <div class="stars" id="starRating">
+              <span class="star active" data-val="1">★</span>
+              <span class="star active" data-val="2">★</span>
+              <span class="star active" data-val="3">★</span>
+              <span class="star active" data-val="4">★</span>
+              <span class="star" data-val="5">★</span>
+            </div>
+            <input type="hidden" id="ratingVal" value="4">
+          </div>
+
+          <div class="form-group">
+            <label for="fb-category">Category</label>
+            <select id="fb-category" class="select">
+              <option>General experience</option>
+              <option>Noise level</option>
+              <option>Facilities &amp; equipment</option>
+              <option>Booking system</option>
+              <option>Staff support</option>
+              <option>Cleanliness</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fb-comment">Your comments</label>
+            <textarea id="fb-comment" class="textarea" rows="5"
+              placeholder="Tell us about your experience…">Room was clean and quiet. The real-time occupancy tracker made it very easy to find an available room without wasting time walking around campus. Booking was straightforward.</textarea>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="submitFeedback()">
+            Submit feedback
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- RIGHT: Stats + recent reviews -->
+        <div>
+          <div class="card mb-16">
+            <p class="section-label">Overall satisfaction scores</p>
+            <div class="progress-row">
+              <span class="progress-label">Noise level</span>
+              <div class="progress-track"><div class="progress-fill" style="width:88%"></div></div>
+              <span class="progress-score">4.4</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label">Facilities</span>
+              <div class="progress-track"><div class="progress-fill" style="width:72%"></div></div>
+              <span class="progress-score">3.6</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label">Booking ease</span>
+              <div class="progress-track"><div class="progress-fill" style="width:94%"></div></div>
+              <span class="progress-score">4.7</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label">Cleanliness</span>
+              <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+              <span class="progress-score">4.0</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label">Availability</span>
+              <div class="progress-track"><div class="progress-fill" style="width:86%"></div></div>
+              <span class="progress-score">4.3</span>
+            </div>
+            <div class="divider"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:var(--text-secondary)">Average score</span>
+              <span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--teal)">4.2</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="section-label">Recent feedback</p>
+
+            <div class="review-item">
+              <div class="avatar" style="width:30px;height:30px;font-size:10px;flex-shrink:0">MG</div>
+              <div>
+                <div class="review-meta">Milkah G.</div>
+                <div class="review-text">App works great. Would love push notifications when a preferred room opens up.</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+
+            <div class="review-item">
+              <div class="avatar" style="width:30px;height:30px;font-size:10px;flex-shrink:0;background:var(--amber-soft);border-color:var(--amber);color:var(--amber)">JK</div>
+              <div>
+                <div class="review-meta">James K.</div>
+                <div class="review-text">Great system! Helps a lot during exam season. No more wandering around.</div>
+                <div class="review-stars">★★★★☆</div>
+              </div>
+            </div>
+
+            <div class="review-item">
+              <div class="avatar" style="width:30px;height:30px;font-size:10px;flex-shrink:0;background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.4);color:#a78bfa">AP</div>
+              <div>
+                <div class="review-meta">Alice P.</div>
+                <div class="review-text">Room B can get noisy in the afternoon. Maybe add a noise reminder feature?</div>
+                <div class="review-stars">★★★☆☆</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Success overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="success-icon">✓</div>
+      <h3 style="margin-bottom:8px">Thank you!</h3>
+      <p style="margin-bottom:24px">Your feedback has been submitted successfully. It helps us improve the experience for everyone.</p>
+      <a href="mybookings.html" class="btn btn-primary btn-full">Back to my bookings</a>
+    </div>
+  </div>
+
+  <script>
+    // Star rating
+    const stars = document.querySelectorAll('#starRating .star');
+    stars.forEach(star => {
+      star.addEventListener('click', function () {
+        const val = parseInt(this.dataset.val);
+        document.getElementById('ratingVal').value = val;
+        stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.val) <= val));
+      });
+
+      star.addEventListener('mouseenter', function () {
+        const val = parseInt(this.dataset.val);
+        stars.forEach(s => s.style.color = parseInt(s.dataset.val) <= val ? 'var(--amber)' : 'var(--text-muted)');
+      });
+    });
+
+    document.getElementById('starRating').addEventListener('mouseleave', function () {
+      const current = parseInt(document.getElementById('ratingVal').value);
+      stars.forEach(s => {
+        s.style.color = parseInt(s.dataset.val) <= current ? 'var(--amber)' : 'var(--text-muted)';
+      });
+    });
+
+    function submitFeedback() {
+      document.getElementById('successOverlay').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>

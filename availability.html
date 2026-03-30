@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Availability — The Silent Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="topbar-brand" href="dashboard.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Silent Room</span>
+    </a>
+    <nav>
+      <ul class="topbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="availability.html" class="active">Availability</a></li>
+        <li><a href="mybookings.html">My Bookings</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="avatar">SM</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-content">
+
+      <!-- Header -->
+      <div class="page-header animate-in">
+        <div>
+          <h2 class="page-title">Room Availability</h2>
+          <p class="page-subtitle">Real-time occupancy for all study spaces &middot; IMT Building</p>
+        </div>
+        <div class="page-actions">
+          <span class="badge badge-teal">
+            <span class="dot dot-green"></span>
+            14 available
+          </span>
+        </div>
+      </div>
+
+      <!-- Search / Filter -->
+      <div class="card mb-24 animate-in animate-in-1">
+        <p class="section-label">Search rooms</p>
+        <div class="form-row" style="flex-wrap:wrap">
+          <div class="form-group">
+            <label for="search-date">Date</label>
+            <input id="search-date" type="date" class="input" value="2026-03-03">
+          </div>
+          <div class="form-group">
+            <label for="search-time">Time slot</label>
+            <select id="search-time" class="select">
+              <option>08:00 – 09:00</option>
+              <option>09:00 – 10:00</option>
+              <option selected>11:00 – 12:00</option>
+              <option>12:00 – 13:00</option>
+              <option>13:00 – 14:00</option>
+              <option>14:00 – 15:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="search-cap">Capacity needed</label>
+            <select id="search-cap" class="select">
+              <option>Any capacity</option>
+              <option>1 – 10 people</option>
+              <option>10 – 30 people</option>
+              <option>30+ people</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="search-type">Room type</label>
+            <select id="search-type" class="select">
+              <option>All types</option>
+              <option>Silent study</option>
+              <option>Group study</option>
+              <option>Computer lab</option>
+              <option>Seminar room</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;margin-bottom:16px">
+            <button class="btn btn-primary">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room Cards Grid -->
+      <div class="grid-2 animate-in animate-in-2">
+
+        <!-- Room A — Available -->
+        <div class="room-card available">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Room A &mdash; Block 1</div>
+              <div class="room-card-meta">Capacity: 60 &nbsp;&middot;&nbsp; Floor 2 &nbsp;&middot;&nbsp; Silent study</div>
+            </div>
+            <span class="badge badge-teal"><span class="dot dot-green"></span>Available</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-teal" style="width:40%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--teal);min-width:42px;text-align:right">24 / 60</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Wi-Fi</span>
+            <span class="facility-tag">Projector</span>
+            <span class="facility-tag">Air con</span>
+            <span class="facility-tag">Power outlets</span>
+          </div>
+          <a href="booking.html" class="btn btn-primary btn-full">Book this room →</a>
+        </div>
+
+        <!-- Room B — Occupied -->
+        <div class="room-card occupied">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Room B &mdash; Block 1</div>
+              <div class="room-card-meta">Capacity: 50 &nbsp;&middot;&nbsp; Floor 1 &nbsp;&middot;&nbsp; Group study</div>
+            </div>
+            <span class="badge badge-red"><span class="dot dot-red"></span>Occupied</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-danger" style="width:94%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--danger);min-width:42px;text-align:right">47 / 50</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Wi-Fi</span>
+            <span class="facility-tag">Whiteboards</span>
+            <span class="facility-tag">Air con</span>
+          </div>
+          <button class="btn btn-ghost btn-full" disabled>Fully occupied</button>
+        </div>
+
+        <!-- Library Lab C — Available -->
+        <div class="room-card available">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Library Lab C</div>
+              <div class="room-card-meta">Capacity: 30 &nbsp;&middot;&nbsp; Ground Floor &nbsp;&middot;&nbsp; Computer lab</div>
+            </div>
+            <span class="badge badge-teal"><span class="dot dot-green"></span>Available</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-teal" style="width:20%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--teal);min-width:42px;text-align:right">6 / 30</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Computers</span>
+            <span class="facility-tag">Wi-Fi</span>
+            <span class="facility-tag">Printing</span>
+          </div>
+          <a href="booking.html" class="btn btn-primary btn-full">Book this room →</a>
+        </div>
+
+        <!-- Seminar Room D — Filling Up -->
+        <div class="room-card filling">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Seminar Room D</div>
+              <div class="room-card-meta">Capacity: 20 &nbsp;&middot;&nbsp; Floor 3 &nbsp;&middot;&nbsp; Private seminar</div>
+            </div>
+            <span class="badge badge-amber"><span class="dot dot-amber"></span>Filling up</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-amber" style="width:70%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--amber);min-width:42px;text-align:right">14 / 20</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Wi-Fi</span>
+            <span class="facility-tag">Whiteboard</span>
+            <span class="facility-tag">TV screen</span>
+          </div>
+          <a href="booking.html" class="btn btn-outline btn-full">Book this room →</a>
+        </div>
+
+        <!-- Room E1 — Available -->
+        <div class="room-card available">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Room E1 &mdash; Block 2</div>
+              <div class="room-card-meta">Capacity: 40 &nbsp;&middot;&nbsp; Floor 1 &nbsp;&middot;&nbsp; Silent study</div>
+            </div>
+            <span class="badge badge-teal"><span class="dot dot-green"></span>Available</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-teal" style="width:12%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--teal);min-width:42px;text-align:right">5 / 40</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Wi-Fi</span>
+            <span class="facility-tag">Air con</span>
+            <span class="facility-tag">Silent zone</span>
+          </div>
+          <a href="booking.html" class="btn btn-primary btn-full">Book this room →</a>
+        </div>
+
+        <!-- Lab F2 — Occupied -->
+        <div class="room-card occupied">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div class="room-card-name">Lab F2 &mdash; Block 2</div>
+              <div class="room-card-meta">Capacity: 25 &nbsp;&middot;&nbsp; Floor 2 &nbsp;&middot;&nbsp; Computer lab</div>
+            </div>
+            <span class="badge badge-red"><span class="dot dot-red"></span>Occupied</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Current occupancy</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="occ-wrap">
+              <div class="occ-fill occ-fill-danger" style="width:88%"></div>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--danger);min-width:42px;text-align:right">22 / 25</span>
+          </div>
+          <div class="facility-tags" style="margin-bottom:14px">
+            <span class="facility-tag">Computers</span>
+            <span class="facility-tag">Wi-Fi</span>
+          </div>
+          <button class="btn btn-ghost btn-full" disabled>Fully occupied</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
